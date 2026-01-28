@@ -36,8 +36,9 @@ public class GameController {
         boolean gameOver = false;
 
         while (!gameOver) {
-            int[] userNumbers = getValidUserNumbers();
+            player.updateNumbers(getValidUserNumbers());
             int[] score = referee.judgeGameScore(player.getNumbers(), computerPlayer.getNumbers());
+            outputView.printResultMessage(score[0], score[1]);
             gameOver = referee.judgeGameOver(score);
         }
 
