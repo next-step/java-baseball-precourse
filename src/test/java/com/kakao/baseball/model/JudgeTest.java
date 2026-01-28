@@ -1,5 +1,7 @@
 package com.kakao.baseball.model;
 
+import static org.assertj.core.api.Assertions.*;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -33,7 +35,7 @@ public class JudgeTest {
 
 	@DisplayName("값이 전부 일치하지 않으면 스트라이크와 볼은 0이다")
 	@Test
-	void countBall() {
+	void nothing() {
 		BaseballNumbers computer = new BaseballNumbers(1, 2, 3);
 		BaseballNumbers user = new BaseballNumbers(4, 5, 6);
 
