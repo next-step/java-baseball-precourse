@@ -11,5 +11,10 @@ public class Application {
         List<Integer> numbers = computer.generateNumbers();
 
         System.out.println("Computer's number: " + numbers);
+
+        InputView inputView = new InputView();
+        String userInput = inputView.inputUserNumber();
+
+        System.out.println("User input: " + userInput);
     }
 }
