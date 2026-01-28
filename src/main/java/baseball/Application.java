@@ -21,11 +21,28 @@ public class Application {
     }
 
     public void run() {
-        System.out.println("Hello 숫자 야구");
+        System.out.println("숫자 야구 게임을 시작합니다.");
+        do {
+            newGame();
+        } while (isRestart());
+        System.out.println("숫자 야구 게임을 종료합니다.");
+    }
+
+    private boolean isRestart() {
+        while (true) {
+            try {
+                String input = inputView.inputRestartCommand();
+                validator.validateRestart(input);
+                return input.equals("1");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public void newGame() {
         List<Integer> computerNumbers = computer.generateNumbers();
-
-        System.out.println("정답: " + computerNumbers);
-
+        System.out.println("정답(테스트용): " + computerNumbers);
         while (true) {
             String userInputStr = getValidInput();
 
