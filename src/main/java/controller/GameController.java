@@ -1,5 +1,6 @@
 package controller;
 
+import model.Referee;
 import model.player.ComputerPlayer;
 import model.player.NormalPlayer;
 import view.InputView;
@@ -26,12 +27,16 @@ public class GameController {
 
     private void play(NormalPlayer player, ComputerPlayer computerPlayer) {
         computerPlayer.setRandomNumbers();
-        boolean isValidInput = false;
+        Referee referee = new Referee();
 
-        while (!isValidInput) {
+        boolean gameOver = false;
+
+        while (!gameOver) {
             int[] userNumbers = receiveValidUserNumbers();
-            isValidInput = true;
+            int[] score = referee.judgeGameScore(player.getNumbers(), computerPlayer.getNumbers());
+            gameOver = referee.judgeGameOver(score);
         }
+
 
     }
 
