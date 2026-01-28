@@ -20,8 +20,8 @@
 - [x] HintResultTest: 결과 값 객체 규칙 검증
 
 ### Application
-- [ ] GameService: 정답 생성과 판정 흐름 연결
-- [ ] GameService: 3스트라이크 종료 판단
+- [x] GameService: 정답 생성과 판정 흐름 연결
+- [x] GameService: 3스트라이크 종료 판단
 - [ ] GameService: 재시작/종료 분기 처리
 
 ### UI
