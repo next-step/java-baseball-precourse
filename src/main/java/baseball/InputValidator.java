@@ -40,4 +40,10 @@ public class InputValidator {
             throw new IllegalArgumentException("[ERROR] 서로 다른 숫자를 입력해야 합니다.");
         }
     }
+
+    public void validateRestart(String input) {
+        if (!input.equals("1") && !input.equals("2")) {
+            throw new IllegalArgumentException("[ERROR] 1 또는 2를 입력해야 합니다.");
+        }
+    }
 }
