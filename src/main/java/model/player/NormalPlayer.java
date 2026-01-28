@@ -12,9 +12,9 @@ public class NormalPlayer {
         return numbers;
     }
 
-    public void updateNumbers(int n1, int n2, int n3) {
-        this.numbers[0] = n1;
-        this.numbers[1] = n2;
-        this.numbers[2] = n3;
+    public void updateNumbers(int[] inputNumbers) {
+        this.numbers[0] = inputNumbers[0];
+        this.numbers[1] = inputNumbers[1];
+        this.numbers[2] = inputNumbers[2];
     }
 }
