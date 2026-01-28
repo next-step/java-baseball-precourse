@@ -11,7 +11,6 @@ public class Judge {
         if (strikes == 0 && balls == 0) {
             return "낫싱";
         }
-
         return printResult(balls, strikes);
     }
 

@@ -42,21 +42,18 @@ public class Application {
 
     public void newGame() {
         List<Integer> computerNumbers = computer.generateNumbers();
-        System.out.println("정답(테스트용): " + computerNumbers);
         while (true) {
             String userInputStr = getValidInput();
-
             List<Integer> userNumbers = convertToList(userInputStr);
 
             String result = judge.compare(computerNumbers, userNumbers);
             System.out.println(result);
 
             if (result.equals("3스트라이크")) {
-                System.out.println("3개의 숫자를 모두 맞혔습니다!");
+                System.out.println("3개의 숫자를 모두 맞히셨습니다! 게임 끝");
                 break;
             }
         }
-
     }
 
     private List<Integer> convertToList(String input) {
