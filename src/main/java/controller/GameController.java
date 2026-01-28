@@ -26,13 +26,23 @@ public class GameController {
 
     private void play(NormalPlayer player, ComputerPlayer computerPlayer) {
         computerPlayer.setRandomNumbers();
-        try {
-            outputView.printInputMessage();
-            int[] userNumbers = inputView.getUserNumbers();
-            player.updateNumbers(userNumbers);
-        } catch (Exception e) {
-            outputView.printlnMessage(e.getMessage());
+        boolean isValidInput = false;
+
+        while (!isValidInput) {
+            int[] userNumbers = receiveValidUserNumbers();
+            isValidInput = true;
         }
 
+    }
+
+    private int[] receiveValidUserNumbers() {
+        while (true) {
+            try {
+                outputView.printInputMessage();
+                return inputView.getUserNumbers();
+            } catch (Exception e) {
+                outputView.printlnMessage(e.getMessage());
+            }
+        }
     }
 }
