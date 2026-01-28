@@ -14,8 +14,8 @@
 - [x] ComputerNumbersTest: 범위/중복 생성 검증
 - [x] PlayerNumbers: 입력 파싱 및 검증(길이/숫자/범위/중복)
 - [x] PlayerNumbersTest: 파싱 및 예외 케이스 검증
-- [ ] Judgement: 스트라이크/볼 계산
-- [ ] JudgementTest: 스트라이크/볼/낫싱 케이스 검증
+- [x] Judgement: 스트라이크/볼 계산
+- [x] JudgementTest: 스트라이크/볼/낫싱 케이스 검증
 - [ ] HintResult: 판정 결과 값 객체(스트라이크/볼/낫싱)
 - [ ] HintResultTest: 결과 값 객체 규칙 검증
 
