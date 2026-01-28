@@ -16,8 +16,8 @@
 - [x] PlayerNumbersTest: 파싱 및 예외 케이스 검증
 - [x] Judgement: 스트라이크/볼 계산
 - [x] JudgementTest: 스트라이크/볼/낫싱 케이스 검증
-- [ ] HintResult: 판정 결과 값 객체(스트라이크/볼/낫싱)
-- [ ] HintResultTest: 결과 값 객체 규칙 검증
+- [x] HintResult: 판정 결과 값 객체(스트라이크/볼/낫싱)
+- [x] HintResultTest: 결과 값 객체 규칙 검증
 
 ### Application
 - [ ] GameService: 정답 생성과 판정 흐름 연결
