@@ -1,4 +1,4 @@
-package domain.player;
+package model.player;
 
 public class NormalPlayer {
 

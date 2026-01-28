@@ -1,7 +1,7 @@
 package controller;
 
-import domain.player.ComputerPlayer;
-import domain.player.NormalPlayer;
+import model.player.ComputerPlayer;
+import model.player.NormalPlayer;
 
 public class GameController {
 
