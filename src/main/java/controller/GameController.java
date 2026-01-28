@@ -17,11 +17,15 @@ public class GameController {
     }
 
     public void start() {
-        boolean resume = true;
-        while (resume) {
+        while (true) {
             NormalPlayer player = new NormalPlayer();
             ComputerPlayer computerPlayer = new ComputerPlayer();
             play(player, computerPlayer);
+            outputView.printFinishMessage();
+            int validResume = getValidResume();
+            if (validResume != 1) {
+                return;
+            }
         }
     }
 
@@ -32,19 +36,29 @@ public class GameController {
         boolean gameOver = false;
 
         while (!gameOver) {
-            int[] userNumbers = receiveValidUserNumbers();
+            int[] userNumbers = getValidUserNumbers();
             int[] score = referee.judgeGameScore(player.getNumbers(), computerPlayer.getNumbers());
             gameOver = referee.judgeGameOver(score);
         }
 
-
     }
 
-    private int[] receiveValidUserNumbers() {
+    private int[] getValidUserNumbers() {
         while (true) {
             try {
                 outputView.printInputMessage();
                 return inputView.getUserNumbers();
+            } catch (Exception e) {
+                outputView.printlnMessage(e.getMessage());
+            }
+        }
+    }
+
+    private int getValidResume() {
+        while (true) {
+            try {
+                outputView.printResumeMessage();
+                return inputView.getResumeOption();
             } catch (Exception e) {
                 outputView.printlnMessage(e.getMessage());
             }
