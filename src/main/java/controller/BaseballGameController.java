@@ -11,6 +11,7 @@ import view.InputView;
 import view.OutputView;
 
 public class BaseballGameController {
+	private static final int GAME_CLEAR_STRIKES = 3;
 	private final InputView inputView;
 	private final OutputView outputView;
 	private final NumberGenerator numberGenerator;
@@ -35,7 +36,7 @@ public class BaseballGameController {
 			List<Integer> playerNumber = getPlayer().getNumber();
 			result = computer.calculate(playerNumber);
 			outputView.printResult(result);
-		} while (result.strikes() != 3);
+		} while (result.strikes() != GAME_CLEAR_STRIKES);
 
 		outputView.printGameClearMessage();
 	}
