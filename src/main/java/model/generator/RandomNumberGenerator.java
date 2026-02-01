@@ -15,12 +15,12 @@ public class RandomNumberGenerator implements NumberGenerator {
 
 	@Override
 	public List<Integer> generate() {
-		List<Integer> pool = new ArrayList<>();
-		for (int i = MIN_DIGIT; i <= MAX_DIGIT; i++) {
-			pool.add(i);
+		List<Integer> availableDigits = new ArrayList<>();
+		for (int num = MIN_DIGIT; num <= MAX_DIGIT; num++) {
+			availableDigits.add(num);
 		}
 
-		Collections.shuffle(pool, random);
-		return new ArrayList<>(pool.subList(0, NUMBER_LENGTH));
+		Collections.shuffle(availableDigits, random);
+		return new ArrayList<>(availableDigits.subList(0, NUMBER_LENGTH));
 	}
 }
