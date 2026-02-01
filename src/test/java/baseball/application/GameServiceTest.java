@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import baseball.domain.exceptions.GameNotStartedException;
+import baseball.domain.exceptions.InvalidRestartOptionException;
 import baseball.domain.models.ComputerNumbers;
 import baseball.domain.models.HintResult;
 import baseball.domain.models.PlayerNumbers;
@@ -47,6 +48,28 @@ class GameServiceTest {
 		GameService service = new GameService(new StubComputerNumbers(Arrays.asList(1, 2, 3)));
 
 		assertThat(service.isGameOver(new HintResult(2, 1))).isFalse();
+	}
+
+	@Test
+	void shouldRestart_returns_true_when_input_is_one() {
+		GameService service = new GameService(new StubComputerNumbers(Arrays.asList(1, 2, 3)));
+
+		assertThat(service.shouldRestart("1")).isTrue();
+	}
+
+	@Test
+	void shouldRestart_returns_false_when_input_is_two() {
+		GameService service = new GameService(new StubComputerNumbers(Arrays.asList(1, 2, 3)));
+
+		assertThat(service.shouldRestart("2")).isFalse();
+	}
+
+	@Test
+	void shouldRestart_throws_when_input_is_invalid() {
+		GameService service = new GameService(new StubComputerNumbers(Arrays.asList(1, 2, 3)));
+
+		assertThatThrownBy(() -> service.shouldRestart("0"))
+			.isInstanceOf(InvalidRestartOptionException.class);
 	}
 
 	private static class StubComputerNumbers extends ComputerNumbers {
