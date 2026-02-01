@@ -1,6 +1,5 @@
 package model;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class Computer {
@@ -11,21 +10,11 @@ public class Computer {
 		this.number = numberGenerator.generate();
 	}
 
-	public Result calculate(String playerNumber) {
-		List<Integer> playerNumbers = toDigits(playerNumber);
-
-		int strikes = countStrikes(playerNumbers);
-		int balls = countBalls(playerNumbers) - strikes;
+	public Result calculate(List<Integer> playerNumber) {
+		int strikes = countStrikes(playerNumber);
+		int balls = countBalls(playerNumber) - strikes;
 
 		return new Result(strikes, balls);
-	}
-
-	private List<Integer> toDigits(String number) {
-		List<Integer> digits = new ArrayList<>(NUMBER_LENGTH);
-		for (char num : number.toCharArray()) {
-			digits.add(num - '0');
-		}
-		return digits;
 	}
 
 	private int countStrikes(List<Integer> playerNumbers) {
