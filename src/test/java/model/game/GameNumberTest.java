@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 public class GameNumberTest {
 	@Test
 	@DisplayName("문자열 생성: 정상 입력이면 3자리 숫자로 생성된다")
-	void createFromString_success() {
+	void createFromStringSuccess() {
 		GameNumber gameNumber = new GameNumber("123");
 
 		assertEquals(List.of(1, 2, 3), gameNumber.getNumber());
@@ -18,7 +18,7 @@ public class GameNumberTest {
 
 	@Test
 	@DisplayName("리스트 생성: 정상 입력이면 3자리 숫자로 생성된다")
-	void createFromList_success() {
+	void createFromListSuccess() {
 		GameNumber gameNumber = new GameNumber(List.of(4, 5, 6));
 
 		assertEquals(List.of(4, 5, 6), gameNumber.getNumber());
@@ -26,7 +26,7 @@ public class GameNumberTest {
 
 	@Test
 	@DisplayName("문자열 생성: null이면 예외가 발생한다")
-	void createFromString_null_throws() {
+	void createFromNull() {
 		IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
 			() -> new GameNumber((String)null));
 
@@ -35,7 +35,7 @@ public class GameNumberTest {
 
 	@Test
 	@DisplayName("문자열 생성: 길이가 3이 아니면 예외가 발생한다")
-	void createFromString_invalidLength_throws() {
+	void createFromStringWithInvalidLength() {
 		IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> new GameNumber("12"));
 
 		assertEquals("[ERROR] 숫자는 3자리여야 합니다.", exception.getMessage());
@@ -43,7 +43,7 @@ public class GameNumberTest {
 
 	@Test
 	@DisplayName("리스트 생성: 길이가 3이 아니면 예외가 발생한다")
-	void createFromList_invalidLength_throws() {
+	void createFromListWithInvalidLength() {
 		IllegalArgumentException exception =
 			assertThrows(IllegalArgumentException.class, () -> new GameNumber(List.of(1, 2)));
 
@@ -52,7 +52,7 @@ public class GameNumberTest {
 
 	@Test
 	@DisplayName("문자열 생성: 숫자가 아니면 예외가 발생한다")
-	void createFromString_notDigit_throws() {
+	void createFromStringWithNotDigit() {
 		IllegalArgumentException exception =
 			assertThrows(IllegalArgumentException.class, () -> new GameNumber("12a"));
 
@@ -61,7 +61,7 @@ public class GameNumberTest {
 
 	@Test
 	@DisplayName("문자열 생성: 0이 포함되면 예외가 발생한다")
-	void createFromString_outOfRange_throws() {
+	void createFromStringWithOutOfRange() {
 		IllegalArgumentException exception =
 			assertThrows(IllegalArgumentException.class, () -> new GameNumber("102"));
 
@@ -70,7 +70,7 @@ public class GameNumberTest {
 
 	@Test
 	@DisplayName("리스트 생성: 10이 포함되면 예외가 발생한다")
-	void createFromList_outOfRange_throws() {
+	void createFromListWithOutOfRange() {
 		IllegalArgumentException exception =
 			assertThrows(IllegalArgumentException.class, () -> new GameNumber(List.of(1, 2, 10)));
 
@@ -79,7 +79,7 @@ public class GameNumberTest {
 
 	@Test
 	@DisplayName("문자열 생성: 중복이 있으면 예외가 발생한다")
-	void createFromString_duplicated_throws() {
+	void createFromStringWithDuplicated() {
 		IllegalArgumentException exception =
 			assertThrows(IllegalArgumentException.class, () -> new GameNumber("112"));
 
@@ -88,7 +88,7 @@ public class GameNumberTest {
 
 	@Test
 	@DisplayName("리스트 생성: 중복이 있으면 예외가 발생한다")
-	void createFromList_duplicated_throws() {
+	void createFromListWithDuplicated() {
 		IllegalArgumentException exception =
 			assertThrows(IllegalArgumentException.class, () -> new GameNumber(List.of(7, 7, 1)));
 
