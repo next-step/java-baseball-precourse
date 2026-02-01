@@ -1,11 +1,11 @@
-package model.player;
+package model.game;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class PlayerNumber {
+public class GameNumber {
 	private static final int NUMBER_LENGTH = 3;
 	private static final int MIN_NUMBER = 1;
 	private static final int MAX_NUMBER = 9;
@@ -17,7 +17,7 @@ public class PlayerNumber {
 
 	private final List<Integer> number;
 
-	public PlayerNumber(String number) {
+	public GameNumber(String number) {
 		validateNumber(number);
 
 		this.number = toDigits(number);

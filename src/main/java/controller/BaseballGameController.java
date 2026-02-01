@@ -2,9 +2,9 @@ package controller;
 
 import model.computer.Computer;
 import model.game.GameCommand;
+import model.game.GameNumber;
 import model.game.Result;
 import model.generator.NumberGenerator;
-import model.player.PlayerNumber;
 import view.InputView;
 import view.OutputView;
 
@@ -30,8 +30,8 @@ public class BaseballGameController {
 		Result result;
 
 		do {
-			PlayerNumber playerNumber = getPlayerNumber();
-			result = computer.calculate(playerNumber.getNumber());
+			GameNumber gameNumber = getPlayerNumber();
+			result = computer.calculate(gameNumber.getNumber());
 			outputView.printResult(result);
 		} while (result.strikes() != 3);
 
@@ -49,11 +49,11 @@ public class BaseballGameController {
 		}
 	}
 
-	private PlayerNumber getPlayerNumber() {
+	private GameNumber getPlayerNumber() {
 		while (true) {
 			try {
 				String input = inputView.readPlayerNumber();
-				return new PlayerNumber(input);
+				return new GameNumber(input);
 			} catch (IllegalArgumentException e) {
 				outputView.printErrorMessage(e.getMessage());
 			}
