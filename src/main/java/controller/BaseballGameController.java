@@ -1,10 +1,12 @@
 package controller;
 
+import java.util.List;
+
 import model.computer.Computer;
 import model.game.GameCommand;
-import model.game.GameNumber;
 import model.game.Result;
 import model.generator.NumberGenerator;
+import model.player.Player;
 import view.InputView;
 import view.OutputView;
 
@@ -30,8 +32,8 @@ public class BaseballGameController {
 		Result result;
 
 		do {
-			GameNumber gameNumber = getPlayerNumber();
-			result = computer.calculate(gameNumber.getNumber());
+			List<Integer> playerNumber = getPlayer().getNumber();
+			result = computer.calculate(playerNumber);
 			outputView.printResult(result);
 		} while (result.strikes() != 3);
 
@@ -49,11 +51,11 @@ public class BaseballGameController {
 		}
 	}
 
-	private GameNumber getPlayerNumber() {
+	private Player getPlayer() {
 		while (true) {
 			try {
 				String input = inputView.readPlayerNumber();
-				return new GameNumber(input);
+				return new Player(input);
 			} catch (IllegalArgumentException e) {
 				outputView.printErrorMessage(e.getMessage());
 			}
