@@ -25,7 +25,6 @@ public class GameNumber {
 
 	public GameNumber(String number) {
 		List<Integer> parsedNumber = toDigits(number);
-		// 유효성 검증
 		validateNumber(parsedNumber);
 		this.number = parsedNumber;
 	}

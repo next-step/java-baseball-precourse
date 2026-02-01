@@ -23,11 +23,11 @@ public class ComputerTest {
 	}
 
 	@Test
-	@DisplayName("정답 123, 입력 145이면 1볼")
+	@DisplayName("정답 123, 입력 415이면 1볼")
 	void calculateOneBall() {
 		Computer computer = new Computer(new TestNumberGenerator(List.of(1, 2, 3)));
 
-		Result result = computer.calculate(List.of(1, 4, 5));
+		Result result = computer.calculate(List.of(4, 1, 5));
 
 		assertEquals(1, result.balls());
 		assertEquals(0, result.strikes());
