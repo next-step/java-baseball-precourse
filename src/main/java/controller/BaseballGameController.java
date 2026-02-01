@@ -1,10 +1,10 @@
 package controller;
 
-import model.Computer;
-import model.GameCommand;
-import model.NumberGenerator;
-import model.PlayerNumber;
-import model.Result;
+import model.computer.Computer;
+import model.game.GameCommand;
+import model.game.Result;
+import model.generator.NumberGenerator;
+import model.player.PlayerNumber;
 import view.InputView;
 import view.OutputView;
 

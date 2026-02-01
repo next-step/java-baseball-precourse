@@ -1,4 +1,4 @@
-package model;
+package model.game;
 
 public record Result(int strikes, int balls) {
 

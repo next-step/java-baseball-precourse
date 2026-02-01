@@ -1,6 +1,9 @@
-package model;
+package model.computer;
 
 import java.util.List;
+
+import model.game.Result;
+import model.generator.NumberGenerator;
 
 public class Computer {
 	private static final int NUMBER_LENGTH = 3;

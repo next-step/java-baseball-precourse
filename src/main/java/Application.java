@@ -1,6 +1,6 @@
 import controller.BaseballGameController;
-import model.NumberGenerator;
-import model.RandomNumberGenerator;
+import model.generator.NumberGenerator;
+import model.generator.RandomNumberGenerator;
 import view.InputView;
 import view.OutputView;
 

@@ -1,6 +1,6 @@
 package view;
 
-import model.Result;
+import model.game.Result;
 
 public class OutputView {
 	private static final String ERROR_PREFIX = "[ERROR]";
