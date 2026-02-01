@@ -17,10 +17,17 @@ public class GameNumber {
 
 	private final List<Integer> number;
 
-	public GameNumber(String number) {
+	public GameNumber(List<Integer> number) {
 		validateNumber(number);
 
-		this.number = toDigits(number);
+		this.number = List.copyOf(number);
+	}
+
+	public GameNumber(String number) {
+		List<Integer> parsedNumber = toDigits(number);
+		// 유효성 검증
+		validateNumber(parsedNumber);
+		this.number = parsedNumber;
 	}
 
 	public List<Integer> getNumber() {
@@ -28,19 +35,23 @@ public class GameNumber {
 	}
 
 	private List<Integer> toDigits(String number) {
+		if (number == null) {
+			throw new IllegalArgumentException(ERROR_INVALID_LENGTH);
+		}
+
 		List<Integer> digits = new ArrayList<>(NUMBER_LENGTH);
 		for (char num : number.toCharArray()) {
+			validateIsNumber(num);
 			digits.add(num - '0');
 		}
 		return digits;
 	}
 
-	private static void validateNumber(String number) {
+	private static void validateNumber(List<Integer> number) {
 		validateLength(number);
 
-		Set<Character> uniqueNumbers = new HashSet<>();
-		for (char num : number.toCharArray()) {
-			validateIsNumber(num);
+		Set<Integer> uniqueNumbers = new HashSet<>();
+		for (Integer num : number) {
 			validateNumRange(num);
 			uniqueNumbers.add(num);
 		}
@@ -48,8 +59,8 @@ public class GameNumber {
 		validateDuplication(uniqueNumbers);
 	}
 
-	private static void validateLength(String number) {
-		if (number == null || number.length() != NUMBER_LENGTH) {
+	private static void validateLength(List<Integer> number) {
+		if (number.size() != NUMBER_LENGTH) {
 			throw new IllegalArgumentException(ERROR_INVALID_LENGTH);
 		}
 	}
@@ -60,14 +71,13 @@ public class GameNumber {
 		}
 	}
 
-	private static void validateNumRange(char num) {
-		int digit = num - '0';
-		if (digit < MIN_NUMBER || digit > MAX_NUMBER) {
+	private static void validateNumRange(Integer num) {
+		if (num < MIN_NUMBER || num > MAX_NUMBER) {
 			throw new IllegalArgumentException(ERROR_INVALID_RANGE);
 		}
 	}
 
-	private static void validateDuplication(Set<Character> uniqueNumbers) {
+	private static void validateDuplication(Set<Integer> uniqueNumbers) {
 		if (uniqueNumbers.size() != NUMBER_LENGTH) {
 			throw new IllegalArgumentException(ERROR_DUPLICATED_DIGIT);
 		}
