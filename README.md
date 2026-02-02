@@ -22,11 +22,11 @@
 ### Application
 - [x] GameService: 정답 생성과 판정 흐름 연결
 - [x] GameService: 3스트라이크 종료 판단
-- [ ] GameService: 재시작/종료 분기 처리
+- [x] GameService: 재시작/종료 분기 처리
 
 ### UI
-- [ ] InputView: 숫자 입력, 재시작 선택 입력
-- [ ] OutputView: 힌트/종료 메시지 출력
+- [x] InputView: 숫자 입력, 재시작 선택 입력
+- [x] OutputView: 힌트/종료 메시지 출력
 - [ ] ErrorHandler: `[ERROR]` 메시지 출력 후 진행 유지
 
 ## 제약사항
