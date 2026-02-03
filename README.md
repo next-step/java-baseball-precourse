@@ -10,7 +10,7 @@
 
 ### io
 
-- [ ] 평문 string 입력을 야구 게임 숫자로 format 하는 기능
+- [x] 평문 string 입력을 야구 게임 숫자로 format 하는 기능
 - [ ] 평문 string 입력을 게임 재시작 Yes or no 로 format 하는 기능
 
 - [ ] 사용자 야구 게임 숫자 입력받는 기능
