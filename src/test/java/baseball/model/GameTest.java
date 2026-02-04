@@ -2,7 +2,7 @@ package baseball.model;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class GameTest {
 
@@ -16,9 +16,9 @@ class GameTest {
         Judgement judgement = game.guess(BaseballNumber.from("425"));
 
         // then
-        assertTrue(game.isFinished());
-        assertEquals(GameRule.DIGIT_COUNT, judgement.getStrike());
-        assertEquals(0, judgement.getBall());
+        assertThat(game.isFinished()).isTrue();
+        assertThat(judgement.getStrike()).isEqualTo(GameRule.DIGIT_COUNT);
+        assertThat(judgement.getBall()).isEqualTo(0);
     }
 
     @Test
@@ -31,8 +31,8 @@ class GameTest {
         Judgement judgement = game.guess(BaseballNumber.from("123"));
 
         // then
-        assertFalse(game.isFinished());
-        assertNotEquals(GameRule.DIGIT_COUNT, judgement.getStrike());
+        assertThat(game.isFinished()).isFalse();
+        assertThat(judgement.getStrike()).isNotEqualTo(GameRule.DIGIT_COUNT);
     }
 
 

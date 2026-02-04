@@ -3,6 +3,11 @@ package baseball.model;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.HashSet;
+import java.util.Set;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
 public class RandomAnswerGeneratorTest {
 
     @Test
@@ -16,15 +21,15 @@ public class RandomAnswerGeneratorTest {
 
         // then
         // 숫자의 개수가 규칙에 맞는지 확인
-        assert answer.getDigits().size() == GameRule.DIGIT_COUNT;
+        assertThat(answer.getDigits()).hasSize(GameRule.DIGIT_COUNT);
 
         // 각 숫자가 규칙에 맞는지 확인
         for (Integer digit : answer.getDigits()) {
-            assert digit >= GameRule.MIN_NUMBER && digit <= GameRule.MAX_NUMBER;
+            assertThat(digit).isBetween(GameRule.MIN_NUMBER, GameRule.MAX_NUMBER);
         }
 
         // 중복된 숫자가 없는지 확인
-        long uniqueCount = answer.getDigits().stream().distinct().count();
-        assert uniqueCount == GameRule.DIGIT_COUNT;
+        Set<Integer> uniqueDigits = new HashSet<>(answer.getDigits());
+        assertThat(uniqueDigits).hasSize(GameRule.DIGIT_COUNT);
     }
 }

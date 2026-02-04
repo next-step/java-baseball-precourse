@@ -3,7 +3,7 @@ package baseball.model;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class JudgementTest {
 
@@ -18,8 +18,8 @@ public class JudgementTest {
         Judgement judgement = Judgement.of(answer, guess);
 
         // then
-        assertEquals(2, judgement.getStrike());
-        assertEquals(0, judgement.getBall());
+        assertThat(judgement.getStrike()).isEqualTo(2);
+        assertThat(judgement.getBall()).isEqualTo(0);
     }
 
     @Test
@@ -33,8 +33,8 @@ public class JudgementTest {
         Judgement judgement = Judgement.of(answer, guess);
 
         // then
-        assertEquals(0, judgement.getStrike());
-        assertEquals(3, judgement.getBall());
+        assertThat(judgement.getStrike()).isEqualTo(0);
+        assertThat(judgement.getBall()).isEqualTo(3);
     }
 
     @Test
@@ -48,8 +48,8 @@ public class JudgementTest {
         Judgement judgement = Judgement.of(answer, guess);
 
         // then
-        assertEquals(1, judgement.getStrike());
-        assertEquals(2, judgement.getBall());
+        assertThat(judgement.getStrike()).isEqualTo(1);
+        assertThat(judgement.getBall()).isEqualTo(2);
     }
 
     @Test
@@ -63,8 +63,8 @@ public class JudgementTest {
         Judgement judgement = Judgement.of(answer, guess);
 
         // then
-        assertEquals(0, judgement.getStrike());
-        assertEquals(0, judgement.getBall());
+        assertThat(judgement.getStrike()).isEqualTo(0);
+        assertThat(judgement.getBall()).isEqualTo(0);
     }
 
     @Test
@@ -78,7 +78,7 @@ public class JudgementTest {
         Judgement judgement = Judgement.of(answer, guess);
 
         // then
-        assertEquals(3, judgement.getStrike());
-        assertEquals(0, judgement.getBall());
+        assertThat(judgement.getStrike()).isEqualTo(3);
+        assertThat(judgement.getBall()).isEqualTo(0);
     }
 }
