@@ -20,7 +20,6 @@ public class OutputView {
     }
 
     public void printGameEndMessage() {
-        System.out.println("3스트라이크");
         System.out.println("3개의 숫자를 모두 맞히셨습니다! 게임 끝");
     }
 
@@ -33,7 +32,9 @@ public class OutputView {
             return;
         }
         System.out.print(judgement.getStrike() + "스트라이크");
-        System.out.print(" ");
+        if (judgement.getBall() > 0) {
+            System.out.print(" ");
+        }
     }
 
     private void printBall(Judgement judgement) {
