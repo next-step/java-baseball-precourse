@@ -27,7 +27,7 @@
 ### UI
 - [x] InputView: 숫자 입력, 재시작 선택 입력
 - [x] OutputView: 힌트/종료 메시지 출력
-- [ ] ErrorHandler: `[ERROR]` 메시지 출력 후 진행 유지
+- [x] ErrorHandler: `[ERROR]` 메시지 출력 후 진행 유지
 
 ## 제약사항
 - indent depth 2 이하
