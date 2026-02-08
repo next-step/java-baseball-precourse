@@ -15,6 +15,10 @@ public class Game {
 		this.target = this.generator.generate(this.digitsLength);
 	}
 
+	public void reset() {
+		target = generator.generate(digitsLength);
+	}
+
 	private void validate(int digitsLength) {
 		if (digitsLength < 1 || digitsLength > 9) {
 			throw new RuntimeException("야구 게임의 자리수는 1부터 9사이어야 합니다.");
