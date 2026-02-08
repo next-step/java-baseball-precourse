@@ -21,12 +21,27 @@ public class GameController {
 	}
 
 	public void play() {
+		while (true) {
+			if (playOnce()) {
+				outputView.printGameEnd(game.getDigitsLength());
+				return;
+			}
+		}
+	}
+
+	private boolean playOnce() {
 		try {
 			CompareResult result = compareOnce();
 			outputView.printResult(result);
+			return isGameEnd(result);
 		} catch (RuntimeException exception) {
 			System.out.println(exception.getMessage());
 		}
+		return false;
+	}
+
+	private boolean isGameEnd(CompareResult result) {
+		return result.strike() == result.length();
 	}
 
 	private CompareResult compareOnce() {
