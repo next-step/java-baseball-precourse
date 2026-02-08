@@ -22,29 +22,25 @@ public class GameController {
 
 	public void play() {
 		while (true) {
-			if (playOnce()) {
+			if (guess()) {
 				outputView.printGameEnd(game.getDigitsLength());
 				return;
 			}
 		}
 	}
 
-	private boolean playOnce() {
+	private boolean guess() {
 		try {
-			CompareResult result = compareOnce();
+			CompareResult result = compareInput();
 			outputView.printResult(result);
 			return isGameEnd(result);
 		} catch (RuntimeException exception) {
-			System.out.println(exception.getMessage());
+			outputView.printError(exception.getMessage());
 		}
 		return false;
 	}
 
-	private boolean isGameEnd(CompareResult result) {
-		return result.strike() == result.length();
-	}
-
-	private CompareResult compareOnce() {
+	private CompareResult compareInput() {
 		String input = inputView.readDigits();
 		List<Integer> digits = parseDigits(input);
 		return game.compare(digits);
@@ -64,5 +60,9 @@ public class GameController {
 		if (digit < '0' || digit > '9') {
 			throw new RuntimeException("숫자만 입력해 주세요");
 		}
+	}
+
+	private boolean isGameEnd(CompareResult result) {
+		return result.strike() == result.length();
 	}
 }
