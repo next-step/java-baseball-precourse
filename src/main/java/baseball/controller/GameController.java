@@ -6,20 +6,24 @@ import java.util.List;
 import baseball.model.CompareResult;
 import baseball.model.Game;
 import baseball.view.InputView;
+import baseball.view.OutputView;
 
 public class GameController {
 
 	private final Game game;
 	private final InputView inputView;
+	private final OutputView outputView;
 
-	public GameController(Game game, InputView inputView) {
+	public GameController(Game game, InputView inputView, OutputView outputView) {
 		this.game = game;
 		this.inputView = inputView;
+		this.outputView = outputView;
 	}
 
 	public void play() {
 		try {
-			System.out.println(compareOnce().toString());
+			CompareResult result = compareOnce();
+			outputView.printResult(result);
 		} catch (RuntimeException exception) {
 			System.out.println(exception.getMessage());
 		}
