@@ -42,11 +42,11 @@ public class Digits {
 
 	private void validate(boolean[] isExist, int number) {
 		if (number < 1 || number > 9) {
-			throw new RuntimeException("1부터 9까지의 숫자가 아닙니다. 중복되지 않는 1부터 9까지의 숫자를 입력해 주세요");
+			throw new RuntimeException("1부터 9까지의 숫자가 아닙니다. 중복되지 않는 1부터 9까지의 숫자를 입력해 주세요.");
 		}
 
 		if (isExist[number]) {
-			throw new RuntimeException("중복된 숫자가 있습니다. 중복되지 않는 1부터 9까지의 숫자를 입력해 주세요");
+			throw new RuntimeException("중복된 숫자가 있습니다. 중복되지 않는 1부터 9까지의 숫자를 입력해 주세요.");
 		}
 	}
 

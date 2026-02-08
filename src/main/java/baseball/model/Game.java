@@ -39,7 +39,7 @@ public class Game {
 
 	private void validateLength(List<Integer> input) {
 		if (input.size() != digitsLength) {
-			throw new RuntimeException("숫자 개수가 올바르지 않습니다. " + digitsLength + "자리 숫자를 입력해 주세요");
+			throw new RuntimeException("숫자 개수가 올바르지 않습니다. " + digitsLength + "자리 숫자를 입력해 주세요.");
 		}
 	}
 }
