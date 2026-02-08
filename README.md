@@ -38,5 +38,5 @@
 
 ### 6. 게임 흐름 제어 (Controller & Application)
 
-- [ ] 전체적인 게임 루프를 관리한다.
-- [ ] 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException`을 발생시키고, "[ERROR]"로 시작하는 메시지를 출력한 후 입력을 다시 받는다.
+- [x] 전체적인 게임 루프를 관리한다.
+- [x] 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException`을 발생시키고, "[ERROR]"로 시작하는 메시지를 출력한 후 입력을 다시 받는다.
