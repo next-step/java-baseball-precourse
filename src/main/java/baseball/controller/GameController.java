@@ -22,6 +22,16 @@ public class GameController {
 
 	public void play() {
 		while (true) {
+			playSingleGame();
+			if (shouldExit()) {
+				return;
+			}
+			game.reset();
+		}
+	}
+
+	private void playSingleGame() {
+		while (true) {
 			if (guess()) {
 				outputView.printGameEnd(game.getDigitsLength());
 				return;
@@ -64,5 +74,23 @@ public class GameController {
 
 	private boolean isGameEnd(CompareResult result) {
 		return result.strike() == result.length();
+	}
+
+	private boolean shouldExit() {
+		while (true) {
+			try {
+				int command = inputView.readGameCommand();
+				validateGameCommand(command);
+				return command == 2;
+			} catch (RuntimeException exception) {
+				outputView.printError(exception.getMessage());
+			}
+		}
+	}
+
+	private void validateGameCommand(int command) {
+		if (command != 1 && command != 2) {
+			throw new RuntimeException("1 또는 2를 입력해 주세요.");
+		}
 	}
 }
